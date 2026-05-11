@@ -1,53 +1,117 @@
-.counter {
-  font-size: 16px;
-  padding: 5px 10px;
-  border-radius: 5px;
-  color: var(--accent);
-  background: var(--accent-bg);
-  border: 2px solid transparent;
-  transition: border-color 0.3s;
-  margin-bottom: 24px;
-
-  &:hover {
-    border-color: var(--accent-border);
-  }
-  &:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-  }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-.hero {
-  position: relative;
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f5f5f5;
+}
 
-  .base,
-  .framework,
-  .vite {
-    inset-inline: 0;
-    margin: 0 auto;
-  }
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  font-size: 18px;
+}
 
-  .base {
-    width: 170px;
-    position: relative;
-    z-index: 0;
-  }
+.app-container {
+  min-height: calc(100vh - 70px);
+  background-color: #f5f5f5;
+  padding: 30px 20px;
+}
 
-  .framework,
-  .vite {
-    position: absolute;
-  }
+.content {
+  max-width: 1000px;
+  margin: 0 auto;
+  background: white;
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
 
-  .framework {
-    z-index: 1;
-    top: 34px;
-    height: 28px;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(44deg) rotateY(39deg)
-      scale(1.4);
-  }
+.content h2 {
+  color: #333;
+  margin-bottom: 10px;
+  font-size: 28px;
+}
 
-  .vite {
-    z-index: 0;
+.user-welcome {
+  color: #666;
+  margin-bottom: 25px;
+  font-size: 14px;
+  padding: 12px;
+  background-color: #f0f4ff;
+  border-left: 4px solid #667eea;
+  border-radius: 4px;
+}
+
+.loading-text {
+  text-align: center;
+  color: #999;
+  padding: 20px;
+  font-style: italic;
+}
+
+.error-text {
+  background-color: #fee;
+  color: #c33;
+  padding: 15px;
+  border-radius: 4px;
+  margin-bottom: 20px;
+  border-left: 4px solid #c33;
+}
+
+.alumnos-list {
+  margin-top: 20px;
+}
+
+.alumnos-list ul {
+  list-style: none;
+  padding: 0;
+}
+
+.alumno-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  margin-bottom: 10px;
+  transition: all 0.3s ease;
+  background-color: #fafafa;
+}
+
+.alumno-item:hover {
+  background-color: #f5f5f5;
+  border-color: #667eea;
+  transform: translateX(5px);
+}
+
+.alumno-nombre {
+  font-weight: 600;
+  color: #333;
+  font-size: 16px;
+}
+
+.alumno-email {
+  color: #999;
+  font-size: 12px;
+}
+
+.no-data {
+  text-align: center;
+  color: #999;
+  padding: 30px;
+  font-style: italic;
+  background-color: #f9f9f9;
+  border-radius: 4px;
+}
     top: 107px;
     height: 26px;
     width: auto;
