@@ -1,27 +1,28 @@
-import { useEffect, useState } from 'react';
-import client from './api/client';
+import React from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import Navbar from './components/Navbar'; 
+import Inicio from './pages/Inicio';
+import Anotaciones from './pages/Anotaciones';
+import Asistencias from './pages/Asistencias';
+import Evaluaciones from './pages/Evaluaciones';
+import { AlumnoProvider } from './context/AlumnoContext';
+
 
 function App() {
-  const [alumnos, setAlumnos] = useState([]);
-
-  useEffect(() => {
-    // El Gateway recibe /api/alumnos y redirige al puerto 8080
-    client.get('/alumnos')
-      .then(res => setAlumnos(res.data))
-      .catch(err => console.error("Error al conectar con Gestión Académica", err));
-  }, []);
-
   return (
-  <section>
-    <h2>Gestión de Alumnos</h2>
-    {alumnos.length > 0 ? (
-      <ul>
-        {alumnos.map(a => <li key={a.id}>{a.nombre}</li>)}
-      </ul>
-    ) : (
-      <p>Conexión exitosa, pero no hay alumnos registrados en la base de datos.</p>
-    )}
-  </section>)
+    <AlumnoProvider>
+      <Router>
+        <Navbar />
+        <div className="container">
+          <Routes>
+            <Route path="/" element={<Inicio />} />
+            <Route path="/asistencias" element={<Asistencias />} />
+            <Route path="/anotaciones" element={<Anotaciones />} />
+            <Route path="/evaluaciones" element={<Evaluaciones />} />
+          </Routes>
+        </div>
+      </Router>
+    </AlumnoProvider>
+  );
 }
-
 export default App;
